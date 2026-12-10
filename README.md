@@ -83,7 +83,7 @@ No es necesario abrir una interfaz gráfica para ejecutar el programa.
 
 Clonar el repositorio utilizando su URL de GitHub:
 
-    git clone URL_DEL_REPOSITORIO
+    git clone https://github.com/mtorresmartinez255-source/rendimiento-academico.git
     cd rendimiento-academico
 
 Crear un entorno virtual:

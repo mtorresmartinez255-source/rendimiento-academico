@@ -181,3 +181,118 @@ promedio_general = df["average_score"].mean()
 print(f"Promedio general: {promedio_general:.2f}")
 
 print("\nAnalisis estadistico completado correctamente.")
+
+# Visualizaciones
+import matplotlib
+matplotlib.use("Agg")
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_theme(style="whitegrid")
+
+GRAFICAS = OUTPUTS / "graficas"
+GRAFICAS.mkdir(exist_ok=True)
+
+def guardar_grafica(nombre):
+    plt.tight_layout()
+    plt.savefig(GRAFICAS / nombre, dpi=180)
+    plt.close()
+    print(f"Grafica generada: {nombre}")
+
+print("\n" + "=" * 60)
+print("GENERACION DE VISUALIZACIONES")
+print("=" * 60)
+
+# Grafica 1: Promedio por materia
+plt.figure(figsize=(9, 5))
+
+ax = plt.bar(
+    ["Matematicas", "Lectura", "Escritura"],
+    promedio_materias.values,
+    color=["#2563eb", "#16a34a", "#f59e0b"]
+)
+
+plt.bar_label(ax, fmt="%.2f", padding=4)
+plt.title("Promedio de calificaciones por materia")
+plt.ylabel("Calificacion promedio")
+plt.ylim(0, 100)
+
+guardar_grafica("01_promedio_materias.png")
+
+# Grafica 2: Curso de preparacion
+plt.figure(figsize=(8, 5))
+
+valores = promedio_curso.reindex(["completed", "none"])
+
+ax = plt.bar(
+    ["Curso completado", "Sin curso"],
+    valores.values,
+    color=["#16a34a", "#64748b"]
+)
+
+plt.bar_label(ax, fmt="%.2f", padding=4)
+plt.title("Rendimiento segun curso de preparacion")
+plt.ylabel("Promedio academico")
+plt.ylim(0, 100)
+
+guardar_grafica("02_curso_preparacion.png")
+
+# Grafica 3: Educacion de los padres
+plt.figure(figsize=(10, 6))
+
+ax = plt.barh(
+    promedio_padres.index,
+    promedio_padres.values,
+    color="#2563eb"
+)
+
+plt.bar_label(ax, fmt="%.2f", padding=4)
+plt.gca().invert_yaxis()
+plt.title("Rendimiento segun educacion de los padres")
+plt.xlabel("Promedio academico")
+plt.xlim(0, 100)
+
+guardar_grafica("03_educacion_padres.png")
+
+# Grafica 4: Clasificacion del rendimiento
+plt.figure(figsize=(8, 7))
+
+niveles = df["performance_level"].value_counts().reindex(
+    ["Bajo", "Medio", "Alto"]
+)
+
+plt.pie(
+    niveles.values,
+    labels=niveles.index,
+    autopct="%1.1f%%",
+    colors=["#ef4444", "#f59e0b", "#16a34a"],
+    startangle=90,
+    wedgeprops={"edgecolor": "white"}
+)
+
+plt.title("Distribucion del rendimiento academico")
+
+guardar_grafica("04_niveles_rendimiento.png")
+
+# Grafica 5: Tipo de alimentacion
+plt.figure(figsize=(8, 5))
+
+valores = promedio_alimentacion.reindex(
+    ["free/reduced", "standard"]
+)
+
+ax = plt.bar(
+    ["Gratuita o reducida", "Estandar"],
+    valores.values,
+    color=["#f59e0b", "#2563eb"]
+)
+
+plt.bar_label(ax, fmt="%.2f", padding=4)
+plt.title("Rendimiento segun tipo de alimentacion")
+plt.ylabel("Promedio academico")
+plt.ylim(0, 100)
+
+guardar_grafica("05_tipo_alimentacion.png")
+
+print("\nTodas las visualizaciones fueron generadas.")

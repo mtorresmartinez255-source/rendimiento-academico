@@ -59,3 +59,16 @@ de los resultados y no representan una escala oficial.
 
 Las comparaciones muestran asociaciones estadísticas y no
 demuestran relaciones de causa y efecto.
+
+## Visualizaciones
+
+El programa genera automáticamente cinco gráficas:
+
+1. Promedio de calificaciones por materia.
+2. Rendimiento según el curso de preparación.
+3. Rendimiento según la educación de los padres.
+4. Distribución porcentual del rendimiento académico.
+5. Rendimiento según el tipo de alimentación.
+
+Las imágenes se guardan en outputs/graficas/ en formato PNG.
+No es necesario abrir una interfaz gráfica para ejecutar el programa.

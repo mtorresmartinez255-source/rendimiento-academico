@@ -37,3 +37,65 @@ print("\n=== ESTADISTICAS DESCRIPTIVAS ===")
 print(df.describe().round(2).to_string())
 
 print("\nExploracion inicial completada correctamente.")
+
+# Limpieza y preprocesamiento
+print("\n" + "=" * 60)
+print("LIMPIEZA Y PREPROCESAMIENTO")
+print("=" * 60)
+
+registros_originales = len(df)
+
+# Normalizar nombres de columnas
+df.columns = (
+    df.columns.str.strip()
+    .str.lower()
+    .str.replace(" ", "_", regex=False)
+    .str.replace("/", "_", regex=False)
+)
+
+# Normalizar variables de texto
+for columna in df.select_dtypes(include=["object", "string"]).columns:
+    df[columna] = df[columna].str.strip().str.lower()
+    df[columna] = df[columna].replace("", pd.NA)
+
+# Validar calificaciones
+calificaciones = [
+    "math_score",
+    "reading_score",
+    "writing_score"
+]
+
+for columna in calificaciones:
+    df[columna] = pd.to_numeric(df[columna], errors="coerce")
+
+    invalidos = (
+        (df[columna] < 0) |
+        (df[columna] > 100)
+    )
+
+    print(f"Calificaciones invalidas en {columna}: {invalidos.sum()}")
+
+    df.loc[invalidos, columna] = float("nan")
+
+# Eliminar registros incompletos
+faltantes = df.isna().any(axis=1).sum()
+df = df.dropna()
+
+# Revisar coincidencias exactas
+duplicados = df.duplicated().sum()
+
+# Se conservan porque no existe un identificador individual
+# que permita confirmar que pertenecen al mismo estudiante.
+
+print("\n=== RESULTADOS DE LA LIMPIEZA ===")
+print("Registros originales:", registros_originales)
+print("Registros incompletos eliminados:", faltantes)
+print("Filas identicas detectadas:", duplicados)
+print("Registros finales:", len(df))
+print("Registros eliminados:", registros_originales - len(df))
+print("Valores faltantes restantes:", df.isna().sum().sum())
+
+# Guardar dataset procesado
+df.to_csv(OUTPUTS / "students_clean.csv", index=False)
+
+print("\nDataset limpio generado correctamente.")
